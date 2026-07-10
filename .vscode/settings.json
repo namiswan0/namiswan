@@ -1,0 +1,17 @@
+{
+  // --- Editor essentials ---
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.rulers": [100],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+
+  // --- Claude Code ---
+  // Apre automaticamente il diff delle modifiche di Claude nell'editor
+  "claude-code.diffTool": "auto",
+
+  // --- Git ---
+  "git.autofetch": true,
+  "git.confirmSync": false
+}
