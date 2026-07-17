@@ -1,0 +1,16 @@
+{
+  "//": "ESEMPIO per il Modo B (MCP + Local REST API). Copia questo file, rinominalo",
+  "//_2": "in mcp-obsidian.json (ignorato da Git) e inserisci la TUA API key.",
+  "//_3": "Richiede il plugin community 'Local REST API' attivo in Obsidian.",
+  "mcpServers": {
+    "obsidian": {
+      "command": "npx",
+      "args": ["-y", "mcp-obsidian"],
+      "env": {
+        "OBSIDIAN_API_KEY": "INCOLLA_QUI_LA_TUA_API_KEY",
+        "OBSIDIAN_HOST": "127.0.0.1",
+        "OBSIDIAN_PORT": "27124"
+      }
+    }
+  }
+}

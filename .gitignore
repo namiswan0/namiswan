@@ -1,0 +1,15 @@
+# --- Obsidian: file di cache/stato locali (non serve versionarli) ---
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# --- Segreti: MAI committare API key o config con credenziali ---
+.env
+*.local
+esempi-config/mcp-obsidian.json
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
