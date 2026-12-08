@@ -1,0 +1,1233 @@
+{
+ "avviso": "Progetto ORIGINALE, non ricostruito dal video (download bloccato). Stesse misure richieste: 6x3x4.",
+ "sistema_coordinate": "(non sono le coordinate di Minecraft):\n  x = 0..5  da sinistra a destra, guardando la porta dal corridoio (dalla scala)\n  y = 1..4  strato (1 = il piu' basso, appoggiato al pavimento del tunnel; y=0 e' il terreno)\n  z = 0..2  profondita': z=0 piano della porta, z=2 il piu' lontano; il corridoio/scala e' a z<0\nDirezioni: \"+x\" verso destra, \"-x\" verso sinistra, \"+z\" verso il fondo (dentro il tunnel),\n           \"-z\" verso il corridoio/scala, \"+y\" verso l'alto.\nPer pistoni, ripetitori e comparatori \"direzione\" = dove spingono / dove esce il segnale.\nPer torce e tasti \"direzione\" = verso dove sporgono (il blocco di attacco sta dalla parte opposta).",
+ "misure_originale": {
+  "lunghezza_x": 6,
+  "altezza_y": 4,
+  "profondita_z": 3
+ },
+ "misure_con_modifiche": {
+  "lunghezza_x": 8,
+  "altezza_y": 4,
+  "profondita_z": 6,
+  "intervalli": {
+   "x": [
+    -2,
+    5
+   ],
+   "y": [
+    1,
+    4
+   ],
+   "z": [
+    -2,
+    3
+   ]
+  }
+ },
+ "attivazione": "segnale fisso: blocco d'ingresso alimentato = porta aperta, spento = chiusa",
+ "blocchi": [
+  {
+   "x": 0,
+   "y": 1,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in basso a sinistra",
+   "nota": "tiene il blocco porta in basso a sinistra",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in basso a destra",
+   "nota": "tiene il blocco porta in basso a destra",
+   "direzione": "-x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "stesso blocco della parete (es. mattoni di pietra)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "stesso blocco della parete",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco alimentato",
+   "nota": "la polvere sopra lo alimenta: accende il pistone in basso a sinistra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco alimentato",
+   "nota": "la polvere sopra lo alimenta: accende il pistone in basso a destra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 2,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "qualsiasi blocco o terra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 2,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "qualsiasi blocco o terra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in alto a sinistra",
+   "nota": "",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in alto a destra",
+   "nota": "",
+   "direzione": "-x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 1,
+   "tipo": "polvere",
+   "ruolo": "Polvere finale sinistra",
+   "nota": "punta dritta nel fianco del pistone in alto e alimenta il blocco sotto (pistone in basso)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Su Bedrock la polvere che finisce dritta contro il fianco di un pistone lo attiva: controllare che il pistone in alto a sinistra si estenda.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 1,
+   "tipo": "polvere",
+   "ruolo": "Polvere finale destra",
+   "nota": "come a sinistra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Come a sinistra: controllare che il pistone in alto a destra si estenda.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "regge la polvere dello strato 3",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "regge la polvere dello strato 3",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "NON metterci redstone: tocca il pistone in alto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "regge il ripetitore d'ingresso",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 0,
+   "tipo": "parete",
+   "ruolo": "Muro sopra la porta",
+   "nota": "visibile dal corridoio",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 0,
+   "tipo": "parete",
+   "ruolo": "Muro sopra la porta",
+   "nota": "visibile dal corridoio",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "NON metterci redstone: tocca il pistone in alto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 1,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Soffitto del tunnel",
+   "nota": "sotto la torcia: non le fa da supporto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Soffitto del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 1,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Polvere a gradino sinistra",
+   "nota": "scende dal bus (strato 4) verso la polvere finale",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Soffitto tunnel + supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Soffitto tunnel + supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Polvere a gradino destra",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco d'ingresso",
+   "nota": "qui arriva il comando: alimentato = porta APERTA. Non deve toccare polvere.",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "z": 0,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore d'ingresso",
+   "nota": "legge il blocco d'ingresso e alimenta il blocco della torcia",
+   "direzione": "+x",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco della torcia",
+   "nota": "quando e' alimentato spegne la torcia (invertitore)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 1,
+   "tipo": "torcia",
+   "ruolo": "Torcia invertitore",
+   "nota": "torcia a muro attaccata al blocco a z=0; accesa = porta CHIUSA (alimenta il bus)",
+   "direzione": "+z",
+   "ritardo": null,
+   "verifica": "Deve essere una torcia a MURO sul lato del blocco della torcia, non appoggiata sul soffitto del tunnel.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto comparatore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": 0,
+   "tipo": "comparatore",
+   "ruolo": "Comparatore",
+   "nota": "legge la lampada: accesa = 15 = porta aperta. Prende il posto della leva",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 0,
+   "tipo": "lampada_rame",
+   "ruolo": "Lampada di rame cerata",
+   "nota": "cambia stato a ogni impulso (tasto o pedana)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Serve Bedrock 1.21+. Usare una lampada CERATA (honeycomb) cosi' non si ossida.",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": -1,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": -1,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore dal tasto",
+   "nota": "spinge l'impulso del tasto nella lampada",
+   "direzione": "+z",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 1,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore dalla pedana",
+   "nota": "spinge l'impulso della pedana nella lampada",
+   "direzione": "-z",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": -2,
+   "tipo": "tasto",
+   "ruolo": "Tasto esterno",
+   "nota": "tasto di pietra sulla parete sinistra del pianerottolo, 2 blocchi prima della porta",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": -2,
+   "tipo": "parete",
+   "ruolo": "Parete del corridoio (regge il tasto)",
+   "nota": "blocco gia' esistente della scala",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto",
+   "nota": "presa dal blocco del tasto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 2,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto (in cima)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 3,
+   "tipo": "pedana",
+   "ruolo": "Pedana a pressione di pietra",
+   "nota": "3 blocchi dopo la porta, nel tunnel",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Pavimento sotto la pedana",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Restringimento tunnel",
+   "nota": "obbliga a passare sulla pedana",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Restringimento tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Supporto ripetitore (pavimento)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 3,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore della pedana",
+   "nota": "nella parete sinistra del tunnel, dietro la pedana",
+   "direzione": "-x",
+   "ritardo": 1,
+   "verifica": "Il ripetitore deve prendere il segnale dalla pedana che ha alle spalle. Se non lo fa, sostituirlo con polvere.",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel sopra il ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Supporto polvere (pavimento)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 1,
+   "z": 3,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 2,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 2,
+   "z": 3,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (in cima)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  }
+ ],
+ "comando_originale": {
+  "x": -1,
+  "y": 4,
+  "z": 0,
+  "tipo": "leva",
+  "ruolo": "Comando (leva)",
+  "direzione": "-x",
+  "nota": "leva attaccata al lato sinistro del blocco d'ingresso: ON = aperta. Sostituita dal comparatore nelle modifiche.",
+  "gruppo": "comando"
+ },
+ "aria_obbligatoria": [
+  {
+   "x": 0,
+   "y": 3,
+   "z": 1,
+   "motivo": "lascia scendere la polvere dal gradino (0,3,2) a (0,2,1)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 1,
+   "motivo": "lascia scendere la polvere dal gradino (5,3,2) a (5,2,1)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "z": 2,
+   "motivo": "lascia scendere la polvere dal bus (1,4,2) a (0,3,2)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "z": 2,
+   "motivo": "lascia scendere la polvere dal bus (4,4,2) a (5,3,2)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": -2,
+   "motivo": "lascia salire la polvere da (0,2,-2) a (-1,3,-2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": -2,
+   "motivo": "lascia salire la polvere da (-1,3,-2) a (-2,4,-2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (0,1,3) a (-1,2,3)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (-1,2,3) a (-2,3,3)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (-2,3,3) a (-2,4,2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": -1,
+   "motivo": "fianco del comparatore: niente redstone",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": 1,
+   "motivo": "fianco del comparatore: niente redstone",
+   "gruppo": "aggiunta"
+  }
+ ],
+ "tunnel": [
+  {
+   "x": 2,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 2
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 1
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 2
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 2
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 1
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 2
+  }
+ ],
+ "contesto": {
+  "pianerottolo": [
+   [
+    2,
+    -1
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    3,
+    -1
+   ],
+   [
+    3,
+    -2
+   ]
+  ],
+  "gradini": [
+   [
+    2,
+    1,
+    -3
+   ],
+   [
+    2,
+    2,
+    -4
+   ],
+   [
+    2,
+    3,
+    -5
+   ],
+   [
+    2,
+    4,
+    -6
+   ],
+   [
+    3,
+    1,
+    -3
+   ],
+   [
+    3,
+    2,
+    -4
+   ],
+   [
+    3,
+    3,
+    -5
+   ],
+   [
+    3,
+    4,
+    -6
+   ]
+  ],
+  "tunnel_oltre": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "materiali": {
+  "originale": {
+   "blocco_solido": 11,
+   "parete": 12,
+   "pistone_appiccicoso": 4,
+   "polvere": 8,
+   "porta": 4,
+   "riempimento": 7,
+   "ripetitore": 1,
+   "torcia": 1
+  },
+  "aggiunte": {
+   "blocco_solido": 9,
+   "comparatore": 1,
+   "lampada_rame": 1,
+   "parete": 4,
+   "pedana": 1,
+   "polvere": 7,
+   "ripetitore": 3,
+   "tasto": 1,
+   "terreno": 3
+  }
+ }
+}

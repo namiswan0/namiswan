@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porta segreta 2x2</title>
+<meta name="claude:search" content="Modello 3D interattivo di una porta segreta 2x2 a pistoni per Minecraft Bedrock, ricavata in fondo a una scala che porta a un tunnel. Si ruota e si ingrandisce con mouse o dita, si guarda uno strato alla volta, si apre e chiude la porta e si confronta il circuito base con le aggiunte: tasto esterno, pedana a pressione e lampada di rame. Simile a uno schema di redstone o a una guida di costruzione a strati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guida da officina, precisa e calma, come una scheda di costruzione.
+   IDEA: il banco di lavoro di un redstoner: blocchi veri su un piano di pietra scura.
+   PICTURE: il circuito 3D grande, che si gira con le dita.
+   COLOUR and TYPE: pietra scura, rosso redstone, rame per le aggiunte; Pixelify Sans per i titoli, Inter per il testo.
+   LAYOUT: modello a sinistra e pannello a destra; su telefono modello sopra e comandi sotto. */
+:root{color-scheme:light dark;--bg:light-dark(#eceae6,#16181b);--panel:light-dark(#ffffff,#202328);--ink:light-dark(#1b1c1e,#eceae6);--mut:light-dark(#5c5f66,#a4a8b0);--line:light-dark(#d6d3cd,#33373d);--red:#d8352a;--cu:#1fb5c9;--warn:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:600 clamp(26px,4vw,40px)/1.05 "Pixelify Sans",Inter,sans-serif;margin:0;text-wrap:balance}
+h2{font:600 17px/1.2 Inter,sans-serif;margin:18px 0 8px}
+header{padding:18px max(3vw,14px) 10px}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px;max-width:70ch}
+.tag{display:inline-block;background:var(--warn);color:#1b1c1e;font-weight:600;font-size:13px;padding:2px 8px;border-radius:4px;margin-inline-end:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;border-top:1px solid var(--line)}
+#view{position:relative;height:calc(100vh - 120px);min-height:420px;background:radial-gradient(ellipse at 50% 30%,#2b2f35,#101214);touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+#hint{position:absolute;left:12px;bottom:10px;color:#cfd2d6;font-size:13px;pointer-events:none;text-shadow:0 1px 2px #000}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:6px 16px 20px;overflow:auto;height:calc(100vh - 120px);min-height:420px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+button.big{flex:1 1 140px}
+button.act{background:var(--red);color:#fff;border-color:var(--red)}
+#state{font-weight:600}
+#info{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;min-height:96px}
+#info b{display:block}
+#info .w{background:color-mix(in srgb,var(--warn) 30%,transparent);border-radius:4px;padding:4px 6px;margin-top:6px}
+ul.leg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+ul.leg li{display:flex;align-items:center;gap:6px}
+ul.leg i{flex:none;width:14px;height:14px;border-radius:3px;border:1px solid #0006}
+.dim{font-size:15px}
+.dim td{padding:2px 8px 2px 0}
+.dim td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:860px){main{grid-template-columns:1fr}#view{height:62vh;min-height:340px}aside{height:auto;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Porta segreta 2x2 nella scala</h1>
+<p><span class="tag">Progetto originale</span>Non è la ricostruzione del video (non era scaricabile): è una porta progettata da zero per Minecraft Bedrock, con le stesse misure di 6 × 3 × 4.</p>
+</header>
+<main>
+<div id="view"><div id="hint">Trascina per ruotare · pizzica o rotella per ingrandire · tocca un blocco</div></div>
+<aside>
+<h2>Versione</h2>
+<div class="row">
+<button id="mOrig" class="big" aria-pressed="true">Mostra solo originale</button>
+<button id="mMod" class="big" aria-pressed="false">Mostra con modifiche</button>
+</div>
+<h2>Porta: <span id="state">CHIUSA</span></h2>
+<div class="row" id="ctlOrig"><button id="toggle" class="big act">Apri / Chiudi</button></div>
+<div class="row" id="ctlMod" hidden>
+<button id="btnTasto" class="big act">Premi il tasto fuori</button>
+<button id="btnPedana" class="big act">Calpesta la pedana</button>
+</div>
+<h2>Strato</h2>
+<div class="row" id="layers"></div>
+<h2>Mostra</h2>
+<div class="row">
+<button id="tWalls" aria-pressed="true">Pareti</button>
+<button id="tAir" aria-pressed="false">Celle da lasciare vuote</button>
+<button id="tCtx" aria-pressed="true">Scala e tunnel</button>
+</div>
+<h2>Blocco selezionato</h2>
+<div id="info">Tocca un blocco per vedere tipo, posizione, direzione e note. I blocchi con il contorno giallo lampeggiante vanno controllati in gioco.</div>
+<h2>Legenda</h2>
+<ul class="leg" id="leg"></ul>
+<p style="font-size:14px;color:var(--mut);margin:8px 0 0">Frecce bianche: dove spinge il pistone o dove esce il segnale. Contorno azzurro: componente aggiunto. Contorno giallo: da verificare in gioco.</p>
+<h2>Ingombro</h2>
+<table class="dim"><tbody>
+<tr><td>Originale (L × P × H)</td><td>6 × 3 × 4</td></tr>
+<tr><td>Con modifiche</td><td>8 × 6 × 4</td></tr>
+<tr><td>In più</td><td>+2 a sinistra, +2 verso la scala, +1 nel tunnel</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:var(--mut)">L'altezza non cambia; 3 blocchi d'appoggio stanno nel pavimento (y = 0), che esiste già.</p>
+</aside>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const DATA = {
+ "avviso": "Progetto ORIGINALE, non ricostruito dal video (download bloccato). Stesse misure richieste: 6x3x4.",
+ "sistema_coordinate": "(non sono le coordinate di Minecraft):\n  x = 0..5  da sinistra a destra, guardando la porta dal corridoio (dalla scala)\n  y = 1..4  strato (1 = il piu' basso, appoggiato al pavimento del tunnel; y=0 e' il terreno)\n  z = 0..2  profondita': z=0 piano della porta, z=2 il piu' lontano; il corridoio/scala e' a z<0\nDirezioni: \"+x\" verso destra, \"-x\" verso sinistra, \"+z\" verso il fondo (dentro il tunnel),\n           \"-z\" verso il corridoio/scala, \"+y\" verso l'alto.\nPer pistoni, ripetitori e comparatori \"direzione\" = dove spingono / dove esce il segnale.\nPer torce e tasti \"direzione\" = verso dove sporgono (il blocco di attacco sta dalla parte opposta).",
+ "misure_originale": {
+  "lunghezza_x": 6,
+  "altezza_y": 4,
+  "profondita_z": 3
+ },
+ "misure_con_modifiche": {
+  "lunghezza_x": 8,
+  "altezza_y": 4,
+  "profondita_z": 6,
+  "intervalli": {
+   "x": [
+    -2,
+    5
+   ],
+   "y": [
+    1,
+    4
+   ],
+   "z": [
+    -2,
+    3
+   ]
+  }
+ },
+ "attivazione": "segnale fisso: blocco d'ingresso alimentato = porta aperta, spento = chiusa",
+ "blocchi": [
+  {
+   "x": 0,
+   "y": 1,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in basso a sinistra",
+   "nota": "tiene il blocco porta in basso a sinistra",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in basso a destra",
+   "nota": "tiene il blocco porta in basso a destra",
+   "direzione": "-x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "stesso blocco della parete (es. mattoni di pietra)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "stesso blocco della parete",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco alimentato",
+   "nota": "la polvere sopra lo alimenta: accende il pistone in basso a sinistra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco alimentato",
+   "nota": "la polvere sopra lo alimenta: accende il pistone in basso a destra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 2,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "qualsiasi blocco o terra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "z": 2,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "qualsiasi blocco o terra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in alto a sinistra",
+   "nota": "",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 0,
+   "tipo": "pistone_appiccicoso",
+   "ruolo": "Pistone in alto a destra",
+   "nota": "",
+   "direzione": "-x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 0,
+   "tipo": "porta",
+   "ruolo": "Blocco porta",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 1,
+   "tipo": "polvere",
+   "ruolo": "Polvere finale sinistra",
+   "nota": "punta dritta nel fianco del pistone in alto e alimenta il blocco sotto (pistone in basso)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Su Bedrock la polvere che finisce dritta contro il fianco di un pistone lo attiva: controllare che il pistone in alto a sinistra si estenda.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 1,
+   "tipo": "polvere",
+   "ruolo": "Polvere finale destra",
+   "nota": "come a sinistra",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Come a sinistra: controllare che il pistone in alto a destra si estenda.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 2,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "regge la polvere dello strato 3",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "regge la polvere dello strato 3",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "NON metterci redstone: tocca il pistone in alto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "regge il ripetitore d'ingresso",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 0,
+   "tipo": "parete",
+   "ruolo": "Muro sopra la porta",
+   "nota": "visibile dal corridoio",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 0,
+   "tipo": "parete",
+   "ruolo": "Muro sopra la porta",
+   "nota": "visibile dal corridoio",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 0,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "NON metterci redstone: tocca il pistone in alto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 1,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Soffitto del tunnel",
+   "nota": "sotto la torcia: non le fa da supporto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 1,
+   "tipo": "parete",
+   "ruolo": "Soffitto del tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 1,
+   "tipo": "riempimento",
+   "ruolo": "Riempimento",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Polvere a gradino sinistra",
+   "nota": "scende dal bus (strato 4) verso la polvere finale",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Soffitto tunnel + supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Soffitto tunnel + supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto bus",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Polvere a gradino destra",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco d'ingresso",
+   "nota": "qui arriva il comando: alimentato = porta APERTA. Non deve toccare polvere.",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "z": 0,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore d'ingresso",
+   "nota": "legge il blocco d'ingresso e alimenta il blocco della torcia",
+   "direzione": "+x",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Blocco della torcia",
+   "nota": "quando e' alimentato spegne la torcia (invertitore)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 1,
+   "tipo": "torcia",
+   "ruolo": "Torcia invertitore",
+   "nota": "torcia a muro attaccata al blocco a z=0; accesa = porta CHIUSA (alimenta il bus)",
+   "direzione": "+z",
+   "ritardo": null,
+   "verifica": "Deve essere una torcia a MURO sul lato del blocco della torcia, non appoggiata sul soffitto del tunnel.",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Bus",
+   "nota": "porta il segnale della torcia ai due lati",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "originale"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": 0,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto comparatore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": 0,
+   "tipo": "comparatore",
+   "ruolo": "Comparatore",
+   "nota": "legge la lampada: accesa = 15 = porta aperta. Prende il posto della leva",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 0,
+   "tipo": "lampada_rame",
+   "ruolo": "Lampada di rame cerata",
+   "nota": "cambia stato a ogni impulso (tasto o pedana)",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": "Serve Bedrock 1.21+. Usare una lampada CERATA (honeycomb) cosi' non si ossida.",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": -1,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": -1,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore dal tasto",
+   "nota": "spinge l'impulso del tasto nella lampada",
+   "direzione": "+z",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 1,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 1,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore dalla pedana",
+   "nota": "spinge l'impulso della pedana nella lampada",
+   "direzione": "-z",
+   "ritardo": 1,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": -2,
+   "tipo": "tasto",
+   "ruolo": "Tasto esterno",
+   "nota": "tasto di pietra sulla parete sinistra del pianerottolo, 2 blocchi prima della porta",
+   "direzione": "+x",
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": -2,
+   "tipo": "parete",
+   "ruolo": "Parete del corridoio (regge il tasto)",
+   "nota": "blocco gia' esistente della scala",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto",
+   "nota": "presa dal blocco del tasto",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 2,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": -2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": -2,
+   "tipo": "polvere",
+   "ruolo": "Linea tasto (in cima)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 3,
+   "tipo": "pedana",
+   "ruolo": "Pedana a pressione di pietra",
+   "nota": "3 blocchi dopo la porta, nel tunnel",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Pavimento sotto la pedana",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Restringimento tunnel",
+   "nota": "obbliga a passare sulla pedana",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Restringimento tunnel",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Supporto ripetitore (pavimento)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 3,
+   "tipo": "ripetitore",
+   "ruolo": "Ripetitore della pedana",
+   "nota": "nella parete sinistra del tunnel, dietro la pedana",
+   "direzione": "-x",
+   "ritardo": 1,
+   "verifica": "Il ripetitore deve prendere il segnale dalla pedana che ha alle spalle. Se non lo fa, sostituirlo con polvere.",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 3,
+   "tipo": "parete",
+   "ruolo": "Parete del tunnel sopra il ripetitore",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "z": 3,
+   "tipo": "terreno",
+   "ruolo": "Supporto polvere (pavimento)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 1,
+   "z": 3,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 2,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 2,
+   "z": 3,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 3,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (gradino)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 3,
+   "z": 2,
+   "tipo": "blocco_solido",
+   "ruolo": "Supporto polvere",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 2,
+   "tipo": "polvere",
+   "ruolo": "Linea pedana (in cima)",
+   "nota": "",
+   "direzione": null,
+   "ritardo": null,
+   "verifica": null,
+   "gruppo": "aggiunta"
+  }
+ ],
+ "comando_originale": {
+  "x": -1,
+  "y": 4,
+  "z": 0,
+  "tipo": "leva",
+  "ruolo": "Comando (leva)",
+  "direzione": "-x",
+  "nota": "leva attaccata al lato sinistro del blocco d'ingresso: ON = aperta. Sostituita dal comparatore nelle modifiche.",
+  "gruppo": "comando"
+ },
+ "aria_obbligatoria": [
+  {
+   "x": 0,
+   "y": 3,
+   "z": 1,
+   "motivo": "lascia scendere la polvere dal gradino (0,3,2) a (0,2,1)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "z": 1,
+   "motivo": "lascia scendere la polvere dal gradino (5,3,2) a (5,2,1)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "z": 2,
+   "motivo": "lascia scendere la polvere dal bus (1,4,2) a (0,3,2)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "z": 2,
+   "motivo": "lascia scendere la polvere dal bus (4,4,2) a (5,3,2)",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "z": 0,
+   "motivo": "testa del pistone / blocco porta quando e' aperta",
+   "gruppo": "originale"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "z": -2,
+   "motivo": "lascia salire la polvere da (0,2,-2) a (-1,3,-2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": -2,
+   "motivo": "lascia salire la polvere da (-1,3,-2) a (-2,4,-2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (0,1,3) a (-1,2,3)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 3,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (-1,2,3) a (-2,3,3)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -2,
+   "y": 4,
+   "z": 3,
+   "motivo": "lascia salire la polvere da (-2,3,3) a (-2,4,2)",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": -1,
+   "motivo": "fianco del comparatore: niente redstone",
+   "gruppo": "aggiunta"
+  },
+  {
+   "x": -1,
+   "y": 4,
+   "z": 1,
+   "motivo": "fianco del comparatore: niente redstone",
+   "gruppo": "aggiunta"
+  }
+ ],
+ "tunnel": [
+  {
+   "x": 2,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "z": 2
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 1
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "z": 2
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "z": 2
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 1
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "z": 2
+  }
+ ],
+ "contesto": {
+  "pianerottolo": [
+   [
+    2,
+    -1
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    3,
+    -1
+   ],
+   [
+    3,
+    -2
+   ]
+  ],
+  "gradini": [
+   [
+    2,
+    1,
+    -3
+   ],
+   [
+    2,
+    2,
+    -4
+   ],
+   [
+    2,
+    3,
+    -5
+   ],
+   [
+    2,
+    4,
+    -6
+   ],
+   [
+    3,
+    1,
+    -3
+   ],
+   [
+    3,
+    2,
+    -4
+   ],
+   [
+    3,
+    3,
+    -5
+   ],
+   [
+    3,
+    4,
+    -6
+   ]
+  ],
+  "tunnel_oltre": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "materiali": {
+  "originale": {
+   "blocco_solido": 11,
+   "parete": 12,
+   "pistone_appiccicoso": 4,
+   "polvere": 8,
+   "porta": 4,
+   "riempimento": 7,
+   "ripetitore": 1,
+   "torcia": 1
+  },
+  "aggiunte": {
+   "blocco_solido": 9,
+   "comparatore": 1,
+   "lampada_rame": 1,
+   "parete": 4,
+   "pedana": 1,
+   "polvere": 7,
+   "ripetitore": 3,
+   "tasto": 1,
+   "terreno": 3
+  }
+ }
+};
+{
+const $ = id => document.getElementById(id);
+const COL = {pistone_appiccicoso:'#8a6a43',porta:'#d9b26f',blocco_solido:'#9aa0a6',parete:'#6b7077',riempimento:'#4c4f54',
+  polvere:'#d8352a',ripetitore:'#c9c3bb',comparatore:'#e6e0d6',torcia:'#ff9a1f',lampada_rame:'#c8703f',tasto:'#a0a4aa',pedana:'#b5b9be',leva:'#7a5a3a',terreno:'#5b4636'};
+const NAME = {pistone_appiccicoso:'Pistone appiccicoso',porta:'Blocco della porta',blocco_solido:'Blocco solido (fa parte del circuito)',parete:'Parete / soffitto',riempimento:'Riempimento',
+  polvere:'Polvere di redstone',ripetitore:'Ripetitore',comparatore:'Comparatore',torcia:'Torcia di redstone',lampada_rame:'Lampada di rame',tasto:'Tasto',pedana:'Pedana a pressione',leva:'Leva (comando)',terreno:'Pavimento / terreno'};
+const DIRN = {'+x':'verso destra','-x':'verso sinistra','+z':'verso il fondo del tunnel','-z':'verso la scala','+y':'in alto'};
+const V = {'+x':[1,0,0],'-x':[-1,0,0],'+z':[0,0,1],'-z':[0,0,-1],'+y':[0,1,0]};
+const W = (x,y,z) => new THREE.Vector3(x+.5, y-.5, -(z+.5)); // centro cella -> mondo (y=1 poggia sul piano 0)
+const WD = d => new THREE.Vector3(d[0], d[1], -d[2]);
+
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, 1, .1, 200);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.target.set(2,1.6,-1.5);
+cam.position.set(-4,7.5,11);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334,1.1));
+const sun = new THREE.DirectionalLight(0xffffff,1.4); sun.position.set(6,12,8); scene.add(sun);
+const grid = new THREE.GridHelper(20,20,0x555a60,0x2c3036); grid.position.set(2,0,-1); scene.add(grid);
+
+let mode='orig', open=false, layer=0, showWalls=true, showAir=false, showCtx=true, ext=1, flash={};
+const items=[]; // {obj, b, kind}
+const pickables=[];
+const warnMeshes=[];
+
+function mat(c,o={}){return new THREE.MeshStandardMaterial({color:c,roughness:.8,metalness:.05,...o});}
+function box(w,h,d,c,o){return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));}
+function arrow(dir,len=.5,col=0xffffff){const g=new THREE.Group();const v=WD(dir).normalize();
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,len*.6,8),mat(col,{emissive:col,emissiveIntensity:.25}));sh.position.y=len*.3;
+  const hd=new THREE.Mesh(new THREE.ConeGeometry(.11,len*.4,12),mat(col,{emissive:col,emissiveIntensity:.25}));hd.position.y=len*.8;
+  g.add(sh,hd);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v);return g;}
+function edge(mesh,col){const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:col}));mesh.add(e);return e;}
+function label(txt){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='600 34px Inter,sans-serif';x.fillStyle='#e8eaed';x.textAlign='center';x.fillText(txt,128,44);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(1.6,.4,1);return s;}
+
+const all = DATA.blocchi.concat([{...DATA.comando_originale}]);
+const at = {}; all.forEach(b=>at[[b.x,b.y,b.z]]=b);
+const isSolid = t => ['blocco_solido','parete','riempimento','porta','terreno','lampada_rame'].includes(t);
+function dustLinks(b){const out=[];for(const h of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=b.x+h[0],nz=b.z+h[1];
+  const n=at[[nx,b.y,nz]];if(n&&(n.tipo==='polvere'||n.tipo==='torcia'||((n.tipo==='ripetitore'||n.tipo==='comparatore')&&V[n.direzione][1]===0&&Math.abs(V[n.direzione][0])===Math.abs(h[0])))){out.push([h,0]);continue;}
+  const up=at[[nx,b.y+1,nz]],dn=at[[nx,b.y-1,nz]];
+  if(up&&up.tipo==='polvere'&&!(at[[b.x,b.y+1,b.z]]&&isSolid(at[[b.x,b.y+1,b.z]].tipo)))out.push([h,1]);
+  else if(dn&&dn.tipo==='polvere'&&!(n&&isSolid(n.tipo)))out.push([h,-1]);}return out;}
+
+function make(b){
+  const g=new THREE.Group(); g.position.copy(W(b.x,b.y,b.z));
+  const add = b.gruppo==='aggiunta', c = COL[b.tipo]||'#888';
+  let main;
+  switch(b.tipo){
+  case 'pistone_appiccicoso':{
+    const d=WD(V[b.direzione]); const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d);
+    const inner=new THREE.Group();inner.quaternion.copy(q);g.add(inner);
+    main=box(.98,.72,.98,c);main.position.y=-.13;inner.add(main);
+    const head=box(.98,.24,.98,'#6fbf4a');head.position.y=.37;inner.add(head);
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(.22,1,.22),mat('#b8a27a'));arm.position.y=.5;arm.scale.y=.001;inner.add(arm);
+    g.userData.piston={head,arm};const a=arrow(V[b.direzione],.7);a.position.copy(d.clone().multiplyScalar(.15));a.position.y+=.62;g.add(a);break;}
+  case 'porta': main=box(.98,.98,.98,c); g.add(main); break;
+  case 'polvere':{
+    main=box(.26,.05,.26,c,{emissive:c,emissiveIntensity:0}); main.position.y=-.47; g.add(main);
+    for(const [h,dy] of dustLinks(b)){const s=box(h[0]?.5:.16,.05,h[1]?.5:.16,c,{emissive:c,emissiveIntensity:0});s.position.set(h[0]*.25,-.47,-h[1]*.25);g.add(s);g.userData.segs=(g.userData.segs||[]).concat(s);
+      if(dy===1){const u=box(h[0]?.05:.16,1,h[1]?.05:.16,c,{emissive:c,emissiveIntensity:0});u.position.set(h[0]*.47,.03,-h[1]*.47);g.add(u);g.userData.segs.push(u);}}
+    break;}
+  case 'ripetitore': case 'comparatore':{
+    main=box(.96,.14,.96,c); main.position.y=-.43; g.add(main);
+    const a=arrow(V[b.direzione],.8,b.tipo==='comparatore'?0x7fe0ff:0xffffff);a.position.y=-.33;a.position.add(WD(V[b.direzione]).multiplyScalar(-.4));g.add(a);
+    const t=box(.12,.2,.12,'#7a1c16',{emissive:'#ff3a2a',emissiveIntensity:0});t.position.y=-.25;t.position.add(WD(V[b.direzione]).multiplyScalar(-.25));g.add(t);g.userData.lamp=t;
+    if(b.ritardo){const l=label('ritardo '+b.ritardo);l.position.y=.15;l.scale.set(1,.25,1);g.add(l);}
+    break;}
+  case 'torcia':{
+    const d=WD(V[b.direzione]);const st=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.55,8),mat('#6b4a2a'));
+    st.position.copy(d.clone().multiplyScalar(-.3));st.position.y=-.12;st.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(d.x*.5,1,d.z*.5).normalize());g.add(st);
+    main=box(.18,.18,.18,c,{emissive:'#ff3a1f',emissiveIntensity:1});main.position.copy(d.clone().multiplyScalar(-.18));main.position.y=.15;g.add(main);g.userData.lamp=main;break;}
+  case 'lampada_rame': main=box(.98,.98,.98,c,{emissive:'#ffcf7a',emissiveIntensity:0}); g.add(main); g.userData.lamp=main; break;
+  case 'tasto':{const d=WD(V[b.direzione]);main=box(d.x?.12:.36,.24,d.z?.12:.36,c);main.position.copy(d.clone().multiplyScalar(-.44));g.add(main);break;}
+  case 'pedana': main=box(.86,.06,.86,c); main.position.y=-.47; g.add(main); break;
+  case 'leva':{const d=WD(V[b.direzione]);main=box(d.x?.12:.4,.3,d.z?.12:.4,'#8b8f94');main.position.copy(d.clone().multiplyScalar(-.44));g.add(main);
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.45,8),mat(c));st.position.copy(d.clone().multiplyScalar(-.25));g.add(st);g.userData.lever=st;g.userData.ld=d;break;}
+  default:{const tr=b.tipo==='parete'?{transparent:true,opacity:.28}:b.tipo==='riempimento'?{transparent:true,opacity:.18}:b.tipo==='terreno'?{transparent:true,opacity:.35}:{transparent:true,opacity:.85};
+    main=box(.98,.98,.98,c,tr);main.material.depthWrite=b.tipo==='blocco_solido';g.add(main);}
+  }
+  if(add){ g.traverse(o=>{if(o.isMesh&&o.material.color&&o!==g.userData.lamp)o.material.color.lerp(new THREE.Color('#1fb5c9'),.35);});
+    const bb=new THREE.Mesh(new THREE.BoxGeometry(1.0,1.0,1.0),new THREE.MeshBasicMaterial({visible:false}));g.add(bb);edge(bb,0x1fb5c9);}
+  if(b.verifica){const wb=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.04,1.04),new THREE.MeshBasicMaterial({visible:false}));g.add(wb);warnMeshes.push(edge(wb,0xf2c230));}
+  g.traverse(o=>{if(o.isMesh){o.userData.block=b;pickables.push(o);}});
+  scene.add(g); items.push({obj:g,b});
+  return g;
+}
+all.forEach(make);
+// celle da lasciare vuote
+const airG=new THREE.Group();scene.add(airG);
+DATA.aria_obbligatoria.forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),new THREE.MeshBasicMaterial({visible:false}));
+  const e=edge(m,0xff4d4d);e.material.transparent=true;e.material.opacity=.9;m.position.copy(W(a.x,a.y,a.z));m.userData.air=a;airG.add(m);pickables.push(m);});
+// contesto: scala, pianerottolo, tunnel
+const ctxG=new THREE.Group();scene.add(ctxG);
+const cm=mat('#8f8a80',{transparent:true,opacity:.35,depthWrite:false});
+DATA.contesto.pianerottolo.forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,.04,1),cm);m.position.set(x+.5,.02,-(z+.5));ctxG.add(m);});
+DATA.contesto.gradini.forEach(([x,s,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,s,1),cm);m.position.set(x+.5,s/2,-(z+.5));ctxG.add(m);});
+const t1=label('scala dal corridoio');t1.scale.set(1.2,.3,1);t1.position.set(3,4.8,6.5);ctxG.add(t1);
+const t2=label('tunnel →');t2.position.set(3,2.6,-5.2);ctxG.add(t2);
+const tf=new THREE.Mesh(new THREE.BoxGeometry(2,.04,6),mat('#5c6f5a',{transparent:true,opacity:.35,depthWrite:false}));tf.position.set(3,.02,-3);ctxG.add(tf);
+for(let x=0;x<6;x++){const l=label('x '+x);l.scale.set(.8,.2,1);l.position.set(x+.5,.05,1.3);scene.add(l);}
+
+// strati
+const LAY=[['Tutti',0],['1',1],['2',2],['3',3],['4',4],['Pavimento',-1]];
+$('layers').innerHTML=LAY.map(([n,v])=>`<button data-l="${v}" aria-pressed="${v===0}">${n}</button>`).join('');
+$('layers').onclick=e=>{const v=e.target.dataset.l;if(v===undefined)return;layer=+v;refresh();};
+// legenda
+const LEG=['pistone_appiccicoso','porta','polvere','ripetitore','comparatore','torcia','blocco_solido','parete','riempimento','lampada_rame','tasto','pedana','leva','terreno'];
+$('leg').innerHTML=LEG.map(t=>`<li><i style="background:${COL[t]}"></i>${NAME[t]}</li>`).join('')+
+ '<li><i style="background:transparent;border:2px solid #1fb5c9"></i>Aggiunta</li><li><i style="background:transparent;border:2px solid #f2c230"></i>Da verificare</li><li><i style="background:transparent;border:2px solid #ff4d4d"></i>Cella da lasciare vuota</li>';
+
+function visible(b){
+  if(b.gruppo==='aggiunta'&&mode!=='mod')return false;
+  if(b.gruppo==='comando'&&mode!=='orig')return false;
+  if(!showWalls&&(b.tipo==='parete'||b.tipo==='riempimento'||b.tipo==='terreno'))return false;
+  const ly=b.y===0?-1:b.y;
+  return layer===0||ly===layer;
+}
+function refresh(){
+  items.forEach(({obj,b})=>obj.visible=visible(b));
+  airG.children.forEach(m=>{const a=m.userData.air;m.visible=showAir&&(a.gruppo==='originale'||mode==='mod')&&(layer===0||a.y===layer);});
+  ctxG.visible=showCtx;
+  [['mOrig',mode==='orig'],['mMod',mode==='mod'],['tWalls',showWalls],['tAir',showAir],['tCtx',showCtx]].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));
+  document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.l===layer));
+  document.querySelector('[data-l="-1"]').hidden=mode!=='mod';
+  $('ctlOrig').hidden=mode!=='orig';$('ctlMod').hidden=mode!=='mod';
+  $('state').textContent=open?'APERTA':'CHIUSA';
+  power();
+}
+// stato elettrico (semplificato: deriva dallo stato della porta)
+const BASE_DUST=b=>b.gruppo==='originale'&&b.tipo==='polvere';
+function power(){
+  items.forEach(({obj,b})=>{
+    let on=false;
+    if(BASE_DUST(b))on=!open;
+    else if(b.tipo==='polvere')on=!!flash[b.ruolo.split(' (')[0]];
+    else if(b.tipo==='torcia')on=!open;
+    else if(b.tipo==='ripetitore'&&b.gruppo==='originale')on=open;
+    else if(b.tipo==='ripetitore')on=!!flash[b.ruolo.includes('tasto')?'Linea tasto':'Linea pedana'];
+    else if(b.tipo==='comparatore'||b.tipo==='lampada_rame'||b.tipo==='leva')on=open;
+    const L=obj.userData.lamp;
+    if(b.tipo==='polvere'){const set=m=>{m.material.color.set(on?'#ff3b2b':'#5a1410');m.material.emissiveIntensity=on?.6:0;};obj.traverse(o=>{if(o.isMesh&&o.material.emissive)set(o);});}
+    if(L){L.material.emissiveIntensity=on?(b.tipo==='lampada_rame'?1.2:1):0;if(b.tipo==='torcia')L.material.color.set(on?'#ff9a1f':'#4a2a1a');}
+    if(obj.userData.lever){const d=obj.userData.ld;obj.userData.lever.rotation.set(d.x?0:(on?.6:-.6),0,d.x?(on?.6:-.6):0);}
+  });
+}
+// animazione pistoni e porta
+const pistons=items.filter(i=>i.b.tipo==='pistone_appiccicoso'), doors=items.filter(i=>i.b.tipo==='porta');
+doors.forEach(d=>{d.p=pistons.find(p=>p.b.y===d.b.y&&Math.abs(p.b.x-d.b.x)===2);});
+function place(e){
+  pistons.forEach(({obj})=>{const {head,arm}=obj.userData.piston;head.position.y=.37+e;arm.scale.y=Math.max(e,.001);arm.position.y=.25+e/2;});
+  doors.forEach(d=>{const v=V[d.p.b.direzione];d.obj.position.copy(W(d.p.b.x+v[0]*(1+e),d.b.y,d.b.z));});
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setOpen(v){open=v;refresh();}
+$('toggle').onclick=()=>setOpen(!open);
+$('mOrig').onclick=()=>{mode='orig';if(layer<0)layer=0;refresh();};
+$('mMod').onclick=()=>{mode='mod';refresh();};
+$('tWalls').onclick=()=>{showWalls=!showWalls;refresh();};
+$('tAir').onclick=()=>{showAir=!showAir;refresh();};
+$('tCtx').onclick=()=>{showCtx=!showCtx;refresh();};
+function pulse(line){flash[line]=true;power();setTimeout(()=>{setOpen(!open);setTimeout(()=>{flash[line]=false;power();},500);},350);}
+$('btnTasto').onclick=()=>pulse('Linea tasto');
+$('btnPedana').onclick=()=>pulse('Linea pedana');
+// selezione
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+  const r=renderer.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);
+  const hit=ray.intersectObjects(pickables,false).find(h=>{let o=h.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});
+  const info=$('info');info.textContent='';
+  if(!hit){info.textContent='Nessun blocco qui.';return;}
+  const b=hit.object.userData.block,a=hit.object.userData.air;
+  const add=(tag,txt,cls)=>{const el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;info.append(el);};
+  if(a){add('b','Cella da lasciare VUOTA');add('div',`posizione x ${a.x}, y ${a.y}, z ${a.z}`);add('div',a.motivo);return;}
+  add('b',(b.ruolo||NAME[b.tipo])+(b.gruppo==='aggiunta'?' (aggiunta)':b.gruppo==='comando'?' (comando, fuori dal 6×3×4)':''));
+  add('div',`${NAME[b.tipo]} · posizione x ${b.x}, y ${b.y}, z ${b.z}`);
+  if(b.direzione)add('div','Direzione: '+(DIRN[b.direzione]||b.direzione)+(b.ritardo?` · ritardo ${b.ritardo} tick`:''));
+  if(b.nota)add('div',b.nota);
+  if(b.verifica)add('div','Da verificare: '+b.verifica,'w');
+});
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(resize);ro.observe(view);resize();
+refresh();place(1);
+let t0=performance.now();
+renderer.setAnimationLoop(t=>{const dt=Math.min((t-t0)/1000,.1);t0=t;const target=open?0:1;
+  if(ext!==target){ext=reduce?target:ext+Math.sign(target-ext)*Math.min(Math.abs(target-ext),dt*4);place(ext);}
+  const k=.45+.55*Math.abs(Math.sin(t/350));warnMeshes.forEach(m=>m.material.color.setRGB(.95*k,.76*k,.19*k));
+  ctl.update();renderer.render(scene,cam);});
+}
+</script>
+</body>
+</html>
